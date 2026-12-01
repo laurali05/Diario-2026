@@ -1107,7 +1107,8 @@ html {
    ========================================== */
 #adviento {
     max-width: 960px;
-    width: 95%;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .contenedor-arbol-adviento {
