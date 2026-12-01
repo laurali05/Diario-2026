@@ -478,7 +478,8 @@ async function agregarPlan() {
     const titulo = input.value.trim();
     if (!titulo) return;
 
-    const autor = obtenerUsuarioActivo();
+    const selectAutor = document.getElementById('autor-plan');
+    const autor = selectAutor ? selectAutor.value : obtenerUsuarioActivo();
 
     const { error } = await supabaseClient
         .from('planes')
@@ -755,7 +756,8 @@ async function agregarLibro() {
         return;
     }
 
-    const autorUsuario = obtenerUsuarioActivo();
+    const selectAutor = document.getElementById('autor-libro');
+    const autorUsuario = selectAutor ? selectAutor.value : obtenerUsuarioActivo();
 
     const { error } = await supabaseClient
         .from('recomendaciones')
@@ -786,7 +788,8 @@ async function agregarPelicula() {
         return;
     }
 
-    const autorUsuario = obtenerUsuarioActivo();
+    const selectAutor = document.getElementById('autor-pelicula');
+    const autorUsuario = selectAutor ? selectAutor.value : obtenerUsuarioActivo();
 
     const { error } = await supabaseClient
         .from('recomendaciones')

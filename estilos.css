@@ -423,6 +423,20 @@ html {
     background-color: #ff85a2;
 }
 
+.selector-autor-seccion {
+    padding: 12px 20px;
+    border: 1px solid #d4a373;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #5b3e2b;
+    font-weight: bold;
+    font-size: 0.95rem;
+    outline: none;
+    cursor: pointer;
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
 #contenedor-planes {
     max-width: 600px;
     margin: 0 auto;
@@ -1016,7 +1030,7 @@ html {
 }
 
 .selector-remitente select {
-    padding: 6px 12px;
+    padding: 6px 14px;
     border-radius: 15px;
     border: 1px solid #d4a373;
     background-color: #fdf6e3;
@@ -1024,6 +1038,7 @@ html {
     font-weight: bold;
     outline: none;
     cursor: pointer;
+    min-width: 115px;
 }
 
 /* ==========================================

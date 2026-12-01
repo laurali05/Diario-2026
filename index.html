@@ -105,6 +105,10 @@
 
         <!-- Formulario para añadir un plan -->
         <div class="caja-nuevo-plan">
+            <select id="autor-plan" class="selector-autor-seccion">
+                <option value="Laura">🌸 Laura</option>
+                <option value="David">💙 David</option>
+            </select>
             <input type="text" id="input-nuevo-plan" placeholder="Escribe una idea o plan genial...">
             <button onclick="agregarPlan()">Añadir plan ✨</button>
         </div>
@@ -204,6 +208,10 @@
         <p class="frase-intro">Libros que nos recomendamos para leer o comentar juntos. 📚</p>
 
         <div class="form-tabla-recomendaciones">
+            <select id="autor-libro" class="selector-autor-seccion">
+                <option value="Laura">🌸 Laura</option>
+                <option value="David">💙 David</option>
+            </select>
             <input type="text" id="input-libro-titulo" placeholder="Título del libro *" required>
             <input type="text" id="input-libro-autor" placeholder="Autor/a">
             <input type="text" id="input-libro-saga" placeholder="Saga (opcional)">
@@ -219,6 +227,10 @@
         <p class="frase-intro">Películas y series pendientes para ver juntos. 🎬</p>
 
         <div class="form-tabla-recomendaciones">
+            <select id="autor-pelicula" class="selector-autor-seccion">
+                <option value="Laura">🌸 Laura</option>
+                <option value="David">💙 David</option>
+            </select>
             <input type="text" id="input-pelicula-titulo" placeholder="Título de la película o serie *" required>
             <input type="text" id="input-pelicula-saga" placeholder="Saga / Plataforma (opcional)">
             <button onclick="agregarPelicula()">Añadir 🎬</button>
