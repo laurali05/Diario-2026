@@ -991,7 +991,13 @@ function guardarPuertaAbierta(dia) {
 
 function esDiaDesbloqueado(dia) {
     const params = new URLSearchParams(window.location.search);
-    if (MODO_PRUEBA_ADVIENTO || params.get('test') === 'laura') return true;
+    if (params.get('test') === 'laura') {
+        sessionStorage.setItem('modo_test_adviento', '1');
+    }
+
+    if (MODO_PRUEBA_ADVIENTO || sessionStorage.getItem('modo_test_adviento') === '1') {
+        return true;
+    }
 
     const hoy = new Date();
     if (hoy.getMonth() === 11) {
