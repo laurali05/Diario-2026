@@ -877,7 +877,7 @@ const SORPRESAS_ADVIENTO = {
     1: {
         icono: "💌",
         titulo: "Empieza diciembre",
-        texto: "Hoy empieza nuestra cuenta atrás favorita. Cada día hasta Navidad tendrás aquí un pequeño vale, un reto o algo nuestro. \n Vale por un beso y un abrazo de película navideña",
+        texto: "Hoy empieza nuestra cuenta atrás favorita. Cada día hasta Navidad tendrás aquí un pequeño vale, un reto o algo nuestro. \n Vale por un beso y un abrazo de película navideña en el aeropuerto",
     },
     2: {
         icono: "🤗",
@@ -888,8 +888,8 @@ const SORPRESAS_ADVIENTO = {
         texto: "Tienes derecho a hacerme tres preguntas o a ponerme un reto tonto hoy mismo",
     },
     4: { icono: "✨", 
-        titulo: "", 
-        texto: "Sorpresa del día 4..." 
+        titulo: "El duelo del puente", 
+        texto: "Vale por una revancha oficial a un juego de mesa. Elige el juego y ya tenemos plan para toda la tarde." 
     },
     5: { icono: "🍫", 
         titulo: "Plan de manta y maratón", 
@@ -897,14 +897,15 @@ const SORPRESAS_ADVIENTO = {
     },
     6: { icono: "🌟", 
         titulo: "Tres cosas que echaba de menos", 
-        texto: "Estos días lejos echaba de menos tres cosas de tí: \n 1. Reirnos de cualquier tontería. \n 2. Nuestros tres apretones para decirte te quiero \n 3. La tranquilidad que siento a tu lado" 
+        texto: "Estos días lejos echaba de menos tres cosas de tí:\n 1. Reirnos de cualquier tontería.\n 2. Nuestros tres apretones para decirte te quiero\n 3. La tranquilidad que siento a tu lado" 
     },
     7: { icono: "🎟️", 
         titulo: "Comodín anti-morriña", 
-        texto: "En el momento en el que me heches de menos esta semana, me lo pides y te tengo que mandar una foto de lo que esté haciendo" },
+        texto: "En el momento en el que me heches de menos esta semana, me lo pides y te tengo que mandar una foto de lo que esté haciendo"
+    },
     8: { icono: "🎧", 
-        titulo: "Día 8", 
-        texto: "Sorpresa del día 8..." 
+        titulo: "Dos verdades y una mentira", 
+        texto: "Si adivinas cúal es la mentira te ganas un beso. \n1. He visto a gente romperse huesos delante de mi. \n2. Mi comida favorita de mi bisabuela era el flan. \n 3. Mi deporte favorito cuando era más pequeña era la natación" 
     },
     9: { icono: "📸", 
         titulo: "Pregunta rápida", 
@@ -912,11 +913,11 @@ const SORPRESAS_ADVIENTO = {
     },
     10: { icono: "🌙", 
         titulo: "Tres cosas que me encantan de tí", 
-        texto: "\n 1. Me encnatan tus ojos cuando te ries \n 2.Como me cuidas y cuanto te preocupas por mi y mi familia \n 3. Y me encantan esos momentos juntos en los que podemos parecer dos niños pequeños" 
+        texto: "\n 1. Me encnatan tus ojos cuando te ries\n 2.Como me cuidas y cuanto te preocupas por mi y mi familia\n 3. Y me encantan esos momentos juntos en los que podemos parecer dos niños pequeños" 
     },
     11: { icono: "☕", 
         titulo: "Hoy tienes razón tú", 
-        texto: "Vale por ganar cualquier discusión tonta. \n Úsalo con cuidado. Un gran poder conlleva una gran responsabilidad" 
+        texto: "Vale por ganar cualquier discusión tonta.\n Úsalo con cuidado. Un gran poder conlleva una gran responsabilidad" 
     },
     12: { icono: "❄️", 
         titulo: "Adivinanza sobre nosotros", 
@@ -924,19 +925,52 @@ const SORPRESAS_ADVIENTO = {
     },
     13: { icono: "🧸", 
         titulo: "Un deseo para este invierno", 
-        texto: "" 
+        texto: "Ya queda menos para vernos.\nUna cosa que quiero hacer estas vacaciones es irnos de excursión a algún sitio a jugar con la nieve." 
     },
-    14: { icono: "🕯️", titulo: "Día 14", texto: "Sorpresa del día 14..." },
-    15: { icono: "🍀", titulo: "Día 15", texto: "Sorpresa del día 15..." },
-    16: { icono: "🎬", titulo: "Día 16", texto: "Sorpresa del día 16..." },
-    17: { icono: "🧁", titulo: "Día 17", texto: "Sorpresa del día 17..." },
-    18: { icono: "💫", titulo: "Día 18", texto: "Sorpresa del día 18..." },
-    19: { icono: "🧣", titulo: "Día 19", texto: "Sorpresa del día 19..." },
-    20: { icono: "🎲", titulo: "Día 20", texto: "Sorpresa del día 20..." },
-    21: { icono: "🥂", titulo: "Día 21", texto: "Sorpresa del día 21..." },
-    22: { icono: "🎀", titulo: "Día 22", texto: "Sorpresa del día 22..." },
-    23: { icono: "🎄", titulo: "Víspera", texto: "Mañana ya es Nochebuena..." },
-    24: { icono: "🎁", titulo: "¡Feliz Navidad!", texto: "Gracias por ser mi mejor regalo este año y siempre. ❤️" }
+    14: { icono: "🕯️", 
+        titulo: "Reto musical", 
+        texto: "Mandame por whatsapp una canción que te recuerde a mí y por qué" 
+    },
+    15: { icono: "🍀", 
+        titulo: "Merienda a la carta", 
+        texto: "Vale por una tarde de cocinitas juntos, piensa algún postre navideño que quieras que hagamos los dos" 
+    },
+    16: { icono: "🎬", 
+        titulo: "Últimanoche separados", 
+        texto: "¡Mañana ya volvemos a vernos!\nVale por 10 besso seguidos nada más vernos." 
+    },
+    17: { icono: "🧁", 
+        titulo: "Paseo nocturno bajo las luces", 
+        texto: "Hoy canjeamos un paseo tranquilo de noche para ver las luces de Navidad y charlar juntos" 
+    },
+    18: { icono: "💫", 
+        titulo: "¿Quién conoce mejor al otro?", 
+        texto: "Nos hacemos 5 preguntas rápidas el uno sobre el otro.\nQuien falle más preguntas sufrirá una sesión de castigo." 
+    },
+    19: { icono: "🧣", 
+        titulo: "Tarde sin alarmas", 
+        texto: "Hoy el plan oficial es no tener plan: siesta larga, sofá, charla y cero prisas" 
+    },
+    20: { icono: "🎲", 
+        titulo: "Mi momento favorito de 2026", 
+        texto: "Mirando atrás a todo este año, uno de mis recuerdos favoritos contigo ha sido el paseo por el puerto en Tarragona, porque me da muchísima paz tener esos momentos tan normales contigo." 
+    },
+    21: { icono: "🥂", 
+        titulo: "Comodín de antojo", 
+        texto: "Vale por prepararte o traerte hoy mismo el capricho o antojo que más te apetezca" 
+    },
+    22: { icono: "🎀", 
+        titulo: "Foto navideña juntos", 
+        texto: "Misión del día:\n\tHoy tenemos que hacernos alguna foto juntos en un spot navideño (árbol, luces, ...)" 
+    },
+    23: { icono: "🎄", 
+        titulo: "Noche de cine navideño", 
+        texto: "Hoy elegimos una peli en casa o en el cine y nos quedamos hasta las 00:00 juntos para recibir juntos la nochebuena" 
+    },
+    24: { icono: "🎁", 
+        titulo: "¡Feliz Navidad, mi amor!", 
+        texto: "Gracias por ser mi mejor regalo este año y todos los que vienen.❤️\n Esta es una ventana en blanco para que lo rellenes con el plan que más te apetezca hacer antes de que termine el 2026" 
+    }
 };
 
 function obtenerPuertasAbiertas() {
