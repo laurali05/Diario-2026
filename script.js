@@ -990,9 +990,10 @@ function guardarPuertaAbierta(dia) {
 }
 
 function esDiaDesbloqueado(dia) {
-    if (MODO_PRUEBA_ADVIENTO) return true;
+    const params = new URLSearchParams(window.location.search);
+    if (MODO_PRUEBA_ADVIENTO || params.get('test') === 'laura') return true;
+
     const hoy = new Date();
-    // Diciembre es el mes 11 en JavaScript (0 = enero ... 11 = diciembre)
     if (hoy.getMonth() === 11) {
         return dia <= hoy.getDate();
     }
