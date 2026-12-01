@@ -33,6 +33,7 @@
         <button onclick="verSeccion('musica')">🎶 Música</button>
         <button onclick="verSeccion('libros')">📖 Libros</button>
         <button onclick="verSeccion('peliculas')">🎬 Películas/Series</button>
+        <button onclick="verSeccion('adviento')">🎄 Adviento</button>
     </nav>
 
     <section id="inicio" class="pantalla">
@@ -57,10 +58,17 @@
                         </div>
                         <div id="sugerencias-buscador" class="lista-sugerencias" style="display: none;"></div>
                     </div>
+                    
+                    <div class="fila-iconos-inicio">
+                        <div class="mensaje-decorativo">
+                            <span class="corazon-latido">❤️</span>
+                            <p>Para poder seguir dibujando constelaciones por siempre.</p>
+                        </div>
 
-                    <div class="mensaje-decorativo">
-                        <span class="corazon-latido">❤️</span>
-                        <p>Para poder seguir dibujando constelaciones por siempre.</p>
+                        <div class="acceso-discreto-adviento" onclick="verSeccion('adviento')">
+                            <span class="icono-arbol-discreto">🎄</span>
+                            <p>Calendario de Adviento</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -218,6 +226,25 @@
 
         <div id="contenedor-peliculas">
             <p style="color: #888;">Cargando películas...</p>
+        </div>
+    </section>
+    <section id="adviento" class="pantalla" style="display:none;">
+        <p class="frase-intro">Una pequeña sorpresa cada día hasta Navidad. ❤️</p>
+
+        <div class="contenedor-arbol-adviento">
+            <div class="estrella-arbol">⭐</div>
+            <div id="grid-arbol-adviento" class="grid-arbol"></div>
+            <div class="tronco-arbol"></div>
+        </div>
+
+        <!-- Modal cuando se abre una puertecita -->
+        <div id="modal-adviento" class="modal-adviento-fondo" style="display:none;" onclick="cerrarModalAdviento(event)">
+            <div class="tarjeta-modal-adviento">
+                <button class="btn-cerrar-adviento" onclick="cerrarModalAdviento(event, true)">✕</button>
+                <span id="adviento-modal-fecha" class="etiqueta-dia-adviento">Día 1 de diciembre</span>
+                <h3 id="adviento-modal-titulo">Título</h3>
+                <div id="adviento-modal-cuerpo" class="cuerpo-modal-adviento"></div>
+            </div>
         </div>
     </section>
     <<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

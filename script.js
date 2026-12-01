@@ -122,6 +122,7 @@ function verSeccion(id) {
         if (id === 'planes') cargarPlanes();
         if (id === 'libros') cargarRecomendaciones('libro');
         if (id === 'peliculas') cargarRecomendaciones('pelicula');
+        if (id === 'adviento') renderizarCalendarioAdviento();
 
         const url = new URL(window.location.href);
         url.searchParams.delete('dia');
@@ -864,4 +865,239 @@ function iniciarCuentaAtras() {
 
     actualizarReloj();
     setInterval(actualizarReloj, 1000);
+}
+
+// ==========================================
+// 14. CALENDARIO DE ADVIENTO (24 DÍAS)
+// ==========================================
+// Cambia a true si quieres probar hoy todas las puertas; déjalo en false para respetar el día real.
+const MODO_PRUEBA_ADVIENTO = false;
+
+const SORPRESAS_ADVIENTO = {
+    1: {
+        icono: "💌",
+        titulo: "Empieza diciembre",
+        texto: "Hoy empieza nuestra cuenta atrás favorita. Cada día hasta Navidad tendrás aquí un pequeño vale, un reto o algo nuestro. \n Vale por un beso y un abrazo de película navideña",
+    },
+    2: {
+        icono: "🤗",
+        titulo: "¡Hoy mandas tú!",
+        texto: "Hoy tienes el mando absoluto, tú eliges qué hacemos, qué cenamos o que vemos esta noche, y yo no puedo poner ni una sola pega"
+    },
+    3: { icono: "🎶", titulo: "Verdad o reto", 
+        texto: "Tienes derecho a hacerme tres preguntas o a ponerme un reto tonto hoy mismo",
+    },
+    4: { icono: "✨", 
+        titulo: "", 
+        texto: "Sorpresa del día 4..." 
+    },
+    5: { icono: "🍫", 
+        titulo: "Plan de manta y maratón", 
+        texto: "Elegimos un peli, nos tapamos hasta arriba y dejamos los móviles apartados un buen rato" 
+    },
+    6: { icono: "🌟", 
+        titulo: "Tres cosas que echaba de menos", 
+        texto: "Estos días lejos echaba de menos tres cosas de tí: \n 1. Reirnos de cualquier tontería. \n 2. Nuestros tres apretones para decirte te quiero \n 3. La tranquilidad que siento a tu lado" 
+    },
+    7: { icono: "🎟️", 
+        titulo: "Comodín anti-morriña", 
+        texto: "En el momento en el que me heches de menos esta semana, me lo pides y te tengo que mandar una foto de lo que esté haciendo" },
+    8: { icono: "🎧", 
+        titulo: "Día 8", 
+        texto: "Sorpresa del día 8..." 
+    },
+    9: { icono: "📸", 
+        titulo: "Pregunta rápida", 
+        texto: "Si pudieras teletransportarte 10 min ahora mismo, ¿qué es lo primero que harías?" 
+    },
+    10: { icono: "🌙", 
+        titulo: "Tres cosas que me encantan de tí", 
+        texto: "\n 1. Me encnatan tus ojos cuando te ries \n 2.Como me cuidas y cuanto te preocupas por mi y mi familia \n 3. Y me encantan esos momentos juntos en los que podemos parecer dos niños pequeños" 
+    },
+    11: { icono: "☕", 
+        titulo: "Hoy tienes razón tú", 
+        texto: "Vale por ganar cualquier discusión tonta. \n Úsalo con cuidado. Un gran poder conlleva una gran responsabilidad" 
+    },
+    12: { icono: "❄️", 
+        titulo: "Adivinanza sobre nosotros", 
+        texto: "¿Te acuerdad de qué día exacto o que pasó la primera vez que tuvimos nuestro primer día de vivir como si fueras pareja (cocinar, dormir, siesta, ducha, ...)?" 
+    },
+    13: { icono: "🧸", 
+        titulo: "Un deseo para este invierno", 
+        texto: "" 
+    },
+    14: { icono: "🕯️", titulo: "Día 14", texto: "Sorpresa del día 14..." },
+    15: { icono: "🍀", titulo: "Día 15", texto: "Sorpresa del día 15..." },
+    16: { icono: "🎬", titulo: "Día 16", texto: "Sorpresa del día 16..." },
+    17: { icono: "🧁", titulo: "Día 17", texto: "Sorpresa del día 17..." },
+    18: { icono: "💫", titulo: "Día 18", texto: "Sorpresa del día 18..." },
+    19: { icono: "🧣", titulo: "Día 19", texto: "Sorpresa del día 19..." },
+    20: { icono: "🎲", titulo: "Día 20", texto: "Sorpresa del día 20..." },
+    21: { icono: "🥂", titulo: "Día 21", texto: "Sorpresa del día 21..." },
+    22: { icono: "🎀", titulo: "Día 22", texto: "Sorpresa del día 22..." },
+    23: { icono: "🎄", titulo: "Víspera", texto: "Mañana ya es Nochebuena..." },
+    24: { icono: "🎁", titulo: "¡Feliz Navidad!", texto: "Gracias por ser mi mejor regalo este año y siempre. ❤️" }
+};
+
+function obtenerPuertasAbiertas() {
+    try {
+        return JSON.parse(localStorage.getItem('adviento_abiertas_diario')) || [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarPuertaAbierta(dia) {
+    const abiertas = obtenerPuertasAbiertas();
+    if (!abiertas.includes(dia)) {
+        abiertas.push(dia);
+        localStorage.setItem('adviento_abiertas_diario', JSON.stringify(abiertas));
+    }
+}
+
+function esDiaDesbloqueado(dia) {
+    if (MODO_PRUEBA_ADVIENTO) return true;
+    const hoy = new Date();
+    // Diciembre es el mes 11 en JavaScript (0 = enero ... 11 = diciembre)
+    if (hoy.getMonth() === 11) {
+        return dia <= hoy.getDate();
+    }
+    return false;
+}
+
+function alternarEstadoPuerta(dia, abrir) {
+    let abiertas = obtenerPuertasAbiertas();
+    if (abrir) {
+        if (!abiertas.includes(dia)) abiertas.push(dia);
+    } else {
+        abiertas = abiertas.filter(d => d !== dia);
+    }
+    localStorage.setItem('adviento_abiertas_diario', JSON.stringify(abiertas));
+}
+
+function renderizarCalendarioAdviento() {
+    const grid = document.getElementById('grid-arbol-adviento');
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    const filas = [
+        [1],
+        [2, 3],
+        [4, 5, 6],
+        [7, 8, 9, 10],
+        [11, 12, 13, 14, 15],
+        [16, 17, 18, 19, 20, 21],
+        [22, 23, 24]
+    ];
+
+    const TONOS_POR_DIA = {
+        1: 1,
+        2: 3,  3: 4,
+        4: 2,  5: 1,  6: 5,
+        7: 5,  8: 3,  9: 2, 10: 1,
+        11: 1, 12: 4, 13: 5, 14: 3, 15: 2,
+        16: 3, 17: 2, 18: 1, 19: 4, 20: 5, 21: 1,
+        22: 5, 23: 3, 24: 2
+    };
+
+    filas.forEach(diasFila => {
+        const filaDiv = document.createElement('div');
+        filaDiv.className = 'fila-arbol';
+
+        diasFila.forEach(dia => {
+            const desbloqueado = esDiaDesbloqueado(dia);
+            const tono = TONOS_POR_DIA[dia] || 1;
+
+            const marco = document.createElement('div');
+            marco.id = `puerta-adviento-${dia}`;
+            marco.className = `puerta-adviento tono-${tono} ${!desbloqueado ? 'bloqueada' : ''}`;
+
+            const interior = document.createElement('div');
+            interior.className = 'puerta-interior';
+
+            const tapa = document.createElement('div');
+            tapa.className = 'puerta-tapa';
+            tapa.innerText = dia;
+
+            tapa.onclick = () => {
+                if (!esDiaDesbloqueado(dia)) {
+                    marco.classList.remove('sacudir');
+                    void marco.offsetWidth;
+                    marco.classList.add('sacudir');
+                    return;
+                }
+                marco.classList.add('abierta');
+                setTimeout(() => abrirModalAdviento(dia), 250);
+            };
+
+            marco.appendChild(interior);
+            marco.appendChild(tapa);
+            filaDiv.appendChild(marco);
+        });
+
+        grid.appendChild(filaDiv);
+    });
+}
+
+function cerrarModalAdviento(event, forzar = false) {
+    if (forzar || event.target.id === 'modal-adviento') {
+        document.getElementById('modal-adviento').style.display = 'none';
+        const audio = document.querySelector('#adviento-modal-cuerpo audio');
+        if (audio) audio.pause();
+
+        // Vuelve a cerrar todas las puertas en cuanto se cierra el desplegable
+        document.querySelectorAll('.puerta-adviento.abierta').forEach(p => {
+            p.classList.remove('abierta');
+        });
+    }
+}
+
+function abrirModalAdviento(dia) {
+    const info = SORPRESAS_ADVIENTO[dia];
+    if (!info) return;
+
+    document.getElementById('adviento-modal-fecha').innerText = `Día ${dia} de diciembre`;
+    document.getElementById('adviento-modal-titulo').innerText = info.titulo;
+
+    let html = `<p style="margin:0;">${escapeHTML(info.texto)}</p>`;
+    if (info.foto) {
+        html += `<img src="${info.foto}" alt="${escapeHTML(info.titulo)}">`;
+    }
+    if (info.audio) {
+        html += `<audio controls src="${info.audio}"></audio>`;
+    }
+    if (info.cartaId) {
+        html += `<br><button onclick="cerrarModalAdviento(event, true); mostrarCarta(${info.cartaId});" class="btn-volver" style="margin-top:14px;">💌 Leer carta relacionada</button>`;
+    }
+
+    document.getElementById('adviento-modal-cuerpo').innerHTML = html;
+    document.getElementById('modal-adviento').style.display = 'flex';
+    lanzarNieveAdviento();
+}
+
+function lanzarNieveAdviento() {
+    const simbolos = ['❄', '❅', '❆', '•'];
+    const cantidad = 38;
+
+    for (let i = 0; i < cantidad; i++) {
+        const copo = document.createElement('span');
+        copo.className = 'copo-nieve';
+        copo.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+        const izquierda = Math.random() * 100;
+        const tamano = 12 + Math.random() * 14;
+        const duracion = 2.6 + Math.random() * 2.2;
+        const retraso = Math.random() * 0.7;
+
+        copo.style.left = `${izquierda}vw`;
+        copo.style.fontSize = `${tamano}px`;
+        copo.style.animationDuration = `${duracion}s`;
+        copo.style.animationDelay = `${retraso}s`;
+
+        document.body.appendChild(copo);
+
+        setTimeout(() => {
+            copo.remove();
+        }, (duracion + retraso) * 1000 + 100);
+    }
 }
