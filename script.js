@@ -199,7 +199,7 @@ function generarIndice() {
     cartasOrdenadas.forEach((carta, index) => {
         const linea = document.createElement('div');
         linea.className = 'linea-carta desbloqueada';
-        const etiquetaNueva = index === cartasOrdenadas.length - 1 ? ' ✨' : '';
+        const etiquetaNueva = index === cartasOrdenadas.length - 1 ? ' ' : '';
         linea.innerHTML = `<span>💌 ${escapeHTML(carta.titulo)}${etiquetaNueva}</span>`;
         linea.onclick = () => mostrarCarta(carta.id);
         contenedor.appendChild(linea);
